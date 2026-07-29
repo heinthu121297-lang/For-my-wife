@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Wife ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 350px;
+            width: 100%;
+        }
+        h2 {
+            color: #d63384;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+        p {
+            color: #555;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+        .btn {
+            background-color: #ff4b5c;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin: 6px;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .btn:active {
+            transform: scale(0.95);
+        }
+        .btn-primary {
+            background-color: #ff2a5f;
+        }
+        /* Modal Popup */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+        .modal-content {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 280px;
+            width: 80%;
+        }
+        /* Game Area */
+        #gameArea {
+            width: 100%;
+            height: 200px;
+            background: #fff0f5;
+            border: 2px dashed #ff4b5c;
+            border-radius: 15px;
+            position: relative;
+            margin-top: 15px;
+            touch-action: manipulation;
+        }
+        .heart {
+            position: absolute;
+            font-size: 40px;
+            cursor: pointer;
+            user-select: none;
+            line-height: 1;
+        }
+        #scoreBoard {
+            font-size: 18px;
+            font-weight: bold;
+            color: #d63384;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        <div style="font-size: 50px; margin-bottom: 10px;">🥺</div>
+        <h2>ပြန်ချစ်ပါလားဟင်?</h2>
+        
+        <button class="btn" onclick="showError('မချစ်ဘူး ဖြစ်တယ်')">မချစ်ဘူး ဖြစ်တယ်</button>
+        <button class="btn btn-primary" onclick="acceptLove()">ချစ်တယ်</button>
+        <button class="btn" onclick="showError('စဉ်းစားဦးမယ်')">စဉ်းစားဦးမယ်</button>
+    </div>
+
+    <div class="card" id="gameCard" style="display: none;">
+        <h2>အသည်းလေးတွေ လိုက်ဖမ်းပေးပါ! ❤️</h2>
+        <div id="scoreBoard">အမှတ်: <span id="score">0</span> / 10</div>
+        <div id="gameArea"></div>
+    </div>
+
+    <div class="modal" id="errorModal">
+        <div class="modal-content">
+            <div style="font-size: 40px; color: red;">❌</div>
+            <h3 id="errorTitle">အို... မှားနေတယ်?</h3>
+            <p id="errorMsg">Error တက်လို့ ပြန်ရွေးလိုက်ပါဦး</p>
+            <button class="btn btn-primary" onclick="closeModal()">ပြန်ရွေးမယ်</button>
+        </div>
+    </div>
+
+    <script>
+        function showError(type) {
+            const modal = document.getElementById('errorModal');
+            const title = document.getElementById('errorTitle');
+            const msg = document.getElementById('errorMsg');
+
+            if (type === 'မချစ်ဘူး ဖြစ်တယ်') {
+                title.innerText = "အို... မှားနေတယ်?";
+                msg.innerText = "Error တက်လို့ ပြန်ရွေးလိုက်ပါဦး";
+            } else {
+                title.innerText = "မှားနေပြီပြင်";
+                msg.innerText = "Error ကတော့ အဆမတန်တော့";
+            }
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('errorModal').style.display = 'none';
+        }
+
+        let score = 0;
+        function acceptLove() {
+            document.getElementById('mainCard').style.display = 'none';
+            document.getElementById('gameCard').style.display = 'block';
+            setTimeout(spawnHeart, 300);
+        }
+
+        function spawnHeart() {
+            const gameArea = document.getElementById('gameArea');
+            gameArea.innerHTML = '';
+
+            if (score >= 10) {
+                gameArea.style.display = 'flex';
+                gameArea.style.justifyContent = 'center';
+                gameArea.style.alignItems = 'center';
+                gameArea.innerHTML = '<h3 style="color: #ff2a5f; padding: 10px;">🎉 အသည်းတွေ အများကြီး ရသွားပြီ! <br><br> အမြဲတမ်း ချစ်သွားမှာပါနော်! ❤️</h3>';
+                return;
+            }
+
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            
+            // Random Position Inside Game Area
+            const maxX = gameArea.clientWidth - 50;
+            const maxY = gameArea.clientHeight - 50;
+            const x = Math.max(10, Math.floor(Math.random() * maxX));
+            const y = Math.max(10, Math.floor(Math.random() * maxY));
+            
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+
+            heart.onclick = function() {
+                score++;
+                document.getElementById('score').innerText = score;
+                spawnHeart();
+            };
+
+            gameArea.appendChild(heart);
+        }
+    </script>
+</body>
+</html>
