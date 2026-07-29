@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposal Web App</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #0f172a;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .card {
+            background: #1e293b;
+            border-radius: 20px;
+            padding: 25px;
+            width: 320px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        .btn {
+            background: #334155;
+            color: white;
+            border: none;
+            padding: 12px;
+            margin: 8px 0;
+            width: 100%;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-primary {
+            background: #059669;
+        }
+        .btn-primary:hover {
+            background: #10b981;
+        }
+        .modal {
+            display: none;
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(15, 23, 42, 0.95);
+            border-radius: 20px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .error-icon {
+            font-size: 40px;
+            color: #ef4444;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card" id="mainCard">
+    <div style="font-size: 50px; margin-bottom: 10px;">🥺</div>
+    <h2 style="margin-bottom: 20px;">ပြန်ချစ်ပါလားဟင်?</h2>
+    
+    <button class="btn" onclick="showError('မချစ်ဘူး ဖြစ်တယ်')">မချစ်ဘူး ဖြစ်တယ်</button>
+    <button class="btn btn-primary" onclick="acceptLove()">ချစ်တယ်</button>
+    <button class="btn" onclick="showError('စဉ်းစားဦးမယ်')">စဉ်းစားဦးမယ်</button>
+
+    <div class="modal" id="errorModal">
+        <div class="error-icon">❌</div>
+        <h3 id="errorTitle">အို... မှားနေတယ်?</h3>
+        <p style="font-size: 13px; color: #94a3b8; margin: 10px 0;" id="errorMsg">Error တက်လို့ ပြန်ရွေးလိုက်ပါဦး</p>
+        <button class="btn btn-primary" onclick="closeModal()">ပြန်ရွေးမယ်</button>
+    </div>
+</div>
+
+<script>
+    function showError(type) {
+        const modal = document.getElementById('errorModal');
+        const title = document.getElementById('errorTitle');
+        const msg = document.getElementById('errorMsg');
+
+        if(type === 'မချစ်ဘူး ဖြစ်တယ်') {
+            title.innerText = "အို... မှားနေတယ်?";
+            msg.innerText = "Error တက်လို့ ပြန်ရွေးလိုက်ပါဦး";
+        } else {
+            title.innerText = "မှားနေပြီပြိုင်";
+            msg.innerText = "Error ကတော့ အဆမတန်တော့";
+        }
+        modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('errorModal').style.display = 'none';
+    }
+
+    function acceptLove() {
+        alert("🎉 တကယ်ကြီးလား! ဂိမ်းလေး ကစားရအောင်...");
+        // ဒီနေရာမှာ Mini Game သို့မဟုတ် နောက်ဆုံး Page သို့ သွားမည့် Logic ထည့်ရန်
+    }
+</script>
+
+</body>
+</html>
